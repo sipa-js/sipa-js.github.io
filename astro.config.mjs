@@ -23,7 +23,6 @@ export default defineConfig({
       },
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/sipa-js/sipa' },
-        { icon: 'stackOverflow', label: 'Stack Overflow', href: 'https://stackoverflow.com/questions/tagged/sipa-js' },
       ],
       customCss: ['./src/styles/custom.css'],
       components: {
