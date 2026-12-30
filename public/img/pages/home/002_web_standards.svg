@@ -119,12 +119,12 @@
     </clipPath>
   </defs>
   
-  <g stroke="rgba(255,255,255,0.20)" stroke-width="1.2" stroke-dasharray="2.5 4.5" fill="none">
+  <g stroke="rgba(130,144,138,0.34)" stroke-width="1.2" stroke-dasharray="2.5 4.5" fill="none">
     <line x1="107" y1="73" x2="133" y2="73"/>
     <line x1="88" y1="107" x2="94" y2="132"/>
     <line x1="152" y1="107" x2="146" y2="132"/>
   </g>
-  <circle cx="120" cy="73" r="2.4" fill="rgba(255,255,255,0.28)"/>
+  <circle cx="120" cy="73" r="2.4" fill="rgba(130,144,138,0.45)"/>
   
   <g transform="translate(69, 73)">
     <circle r="60" fill="url(#g2-aura-p)"/>

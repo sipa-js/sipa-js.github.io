@@ -325,6 +325,42 @@
     background: rgba(255, 192, 5, 0.28);
   }
 
+  /* Light Mode Equivalent */
+  :global(:root[data-theme='light']) .sipa-tree-card {
+    border-color: rgba(74, 126, 18, 0.28);
+    box-shadow: 0 16px 36px rgba(28, 34, 36, 0.14);
+  }
+
+  :global(:root[data-theme='light']) .sipa-compare-banner {
+    background: linear-gradient(135deg, #f3f8ec 0%, #fef9e6 100%);
+    border-color: rgba(74, 126, 18, 0.3);
+    box-shadow: 0 10px 26px rgba(28, 34, 36, 0.06);
+  }
+
+  :global(:root[data-theme='light']) .sipa-compare-tag {
+    color: var(--sipa-green-dark);
+  }
+
+  :global(:root[data-theme='light']) .sipa-compare-banner h3 {
+    color: #1c2224;
+  }
+
+  :global(:root[data-theme='light']) .sipa-compare-chips span {
+    color: #2e3436;
+    background: #ffffff;
+    border-color: #d6dfd0;
+  }
+
+  :global(:root[data-theme='light']) .sipa-compare-banner .sipa-btn-secondary {
+    color: #4f3800 !important;
+    background: rgba(255, 192, 5, 0.26);
+    border-color: rgba(180, 128, 0, 0.48);
+  }
+
+  :global(:root[data-theme='light']) .sipa-compare-banner .sipa-btn-secondary:hover {
+    background: rgba(255, 192, 5, 0.38);
+  }
+
   @media (max-width: 920px) {
     .sipa-structure {
       padding: 3.25rem 0;

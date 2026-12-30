@@ -3,6 +3,11 @@
 
 <section class="sipa-philosophy not-content">
   <div class="sipa-container">
+    <header class="sipa-philosophy-head">
+      <span class="sipa-philosophy-tag">Why SIPA</span>
+      <h2>Simple by design. Built on web standards.</h2>
+    </header>
+
     <div class="sipa-philosophy-grid">
       <article class="sipa-card">
         <div class="sipa-card-media">
@@ -69,10 +74,34 @@
 
 <style>
   .sipa-philosophy {
-    background: var(--sipa-slate);
-    color: #f4f6f4;
+    background: #181c1e;
+    color: var(--sl-color-gray-1);
     padding: 4.5rem 0;
-    border-top: 1px solid rgba(255, 192, 5, 0.25);
+    border-top: 1px solid var(--sl-color-hairline);
+  }
+
+  .sipa-philosophy-head {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 2.5rem;
+    text-wrap: balance;
+  }
+
+  .sipa-philosophy-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sipa-green-bright);
+    margin-bottom: 0.55rem;
+  }
+
+  .sipa-philosophy-head h2 {
+    margin: 0;
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+    letter-spacing: -0.025em;
+    color: var(--sl-color-white);
   }
 
   .sipa-philosophy-grid {
@@ -84,15 +113,16 @@
   .sipa-card {
     display: flex;
     flex-direction: column;
-    background: rgba(20, 23, 25, 0.65);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--sl-color-gray-6);
+    border: 1px solid var(--sl-color-hairline);
     border-radius: 1rem;
     padding: 1.75rem 1.5rem;
-    transition: border-color 180ms ease, transform 180ms ease;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+    transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
   }
 
   .sipa-card:hover {
-    border-color: rgba(255, 192, 5, 0.45);
+    border-color: rgba(138, 212, 44, 0.42);
     transform: translateY(-2px);
   }
 
@@ -117,9 +147,13 @@
 
   .sipa-card p,
   .sipa-card li {
-    color: #e6ebe8;
+    color: var(--sl-color-gray-2);
     line-height: 1.62;
     font-size: 0.94rem;
+  }
+
+  .sipa-card strong {
+    color: var(--sl-color-white);
   }
 
   .sipa-card p {
@@ -135,27 +169,51 @@
   }
 
   .sipa-card code {
-    background: rgba(255, 255, 255, 0.1);
-    color: #d7f5a6;
+    background: var(--sl-color-bg-inline-code);
+    color: var(--sipa-green-bright);
     padding: 0.1rem 0.35rem;
     border-radius: 0.3rem;
     font-size: 0.85em;
   }
 
-  .sipa-card-cta,
-  .sipa-philosophy .sipa-btn-secondary {
+  .sipa-card-cta {
     margin-top: auto;
     align-self: center;
-    color: var(--sipa-yellow) !important;
-    background: rgba(255, 192, 5, 0.16);
-    border-color: rgba(255, 192, 5, 0.55);
   }
 
-  .sipa-philosophy .sipa-btn-secondary:hover {
-    background: rgba(255, 192, 5, 0.28);
+  /* Light Mode Equivalent */
+  :global(:root[data-theme='light']) .sipa-philosophy {
+    background: #f3f6ef;
+    border-top-color: var(--sl-color-hairline);
+  }
+
+  :global(:root[data-theme='light']) .sipa-philosophy-tag {
+    color: var(--sipa-green-dark);
+  }
+
+  :global(:root[data-theme='light']) .sipa-card {
+    background: #ffffff;
+    border-color: #dce2d7;
+    box-shadow: 0 10px 26px rgba(28, 34, 36, 0.06);
+  }
+
+  :global(:root[data-theme='light']) .sipa-card:hover {
+    border-color: rgba(97, 165, 23, 0.48);
+    box-shadow: 0 14px 30px rgba(28, 34, 36, 0.1);
+  }
+
+  :global(:root[data-theme='light']) .sipa-card h3 {
+    color: var(--sipa-green-dark) !important;
+  }
+
+  :global(:root[data-theme='light']) .sipa-card code {
+    color: var(--sipa-green-dark);
   }
 
   @media (max-width: 960px) {
+    .sipa-philosophy {
+      padding: 3.25rem 0;
+    }
     .sipa-philosophy-grid {
       grid-template-columns: 1fr;
     }
