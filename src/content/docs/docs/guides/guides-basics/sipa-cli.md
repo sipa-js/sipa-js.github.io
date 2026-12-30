@@ -47,8 +47,11 @@ Every interactive command can also be driven completely through long CLI paramet
 
 ```bash
 sipa new --name=my-app --type=desktop --version=1.0.0 --author="Jane Doe" --email=jane@example.com
+sipa new --name=my-tw-app --type=desktop --preset=tailwind
 sipa n --name=my-app --type=mobile
 ```
+
+Desktop projects support `--preset=plain|bootstrap|pico|tailwind` (defaults to `plain` when `--type=desktop` is passed without `--preset`).
 
 ### Generate assets
 
