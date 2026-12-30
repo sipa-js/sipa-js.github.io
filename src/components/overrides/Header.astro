@@ -1,0 +1,286 @@
+---
+import config from 'virtual:starlight/user-config';
+
+import { Icon } from '@astrojs/starlight/components';
+import LanguageSelect from 'virtual:starlight/components/LanguageSelect';
+import Search from 'virtual:starlight/components/Search';
+import SiteTitle from 'virtual:starlight/components/SiteTitle';
+import SocialIcons from 'virtual:starlight/components/SocialIcons';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+
+const shouldRenderSearch =
+  config.pagefind || config.components.Search !== '@astrojs/starlight/components/Search.astro';
+
+const { hasSidebar } = Astro.locals.starlightRoute;
+const pathname = Astro.url.pathname;
+
+const navLinks = [
+  { label: 'Guides', href: '/docs/guides/overview/', active: pathname.startsWith('/docs/guides') },
+  { label: 'API', href: '/docs/api/sipa/', active: pathname.startsWith('/docs/api') },
+  { label: 'Blog', href: '/blog/', active: pathname.startsWith('/blog') },
+];
+
+const mobileLinks = [
+  { label: 'Guides', href: '/docs/guides/overview/', active: pathname.startsWith('/docs/guides') && !pathname.startsWith('/docs/guides/framework-comparison') },
+  { label: 'API Reference', href: '/docs/api/sipa/', active: pathname.startsWith('/docs/api') },
+  { label: 'Blog', href: '/blog/', active: pathname.startsWith('/blog') },
+  { label: 'Framework Comparison', href: '/docs/guides/framework-comparison/', active: pathname.startsWith('/docs/guides/framework-comparison') },
+];
+---
+
+<div class="header">
+  <div class="title-wrapper sl-flex"><SiteTitle /></div>
+  <div class="sl-flex print:hidden search-wrapper">{shouldRenderSearch && <Search />}</div>
+  <div class="sl-hidden md:sl-flex print:hidden right-group">
+    <nav class="sipa-top-nav" aria-label="Main navigation">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="sipa-top-nav-link"
+          aria-current={link.active ? 'page' : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+    <div class="sl-flex social-icons"><SocialIcons /></div>
+    <ThemeSelect />
+    <LanguageSelect />
+  </div>
+
+  {!hasSidebar && (
+    <div class="sipa-mobile-nav-wrap md:sl-hidden print:hidden">
+      <button
+        type="button"
+        popovertarget="sipa__mobile-nav"
+        class="sipa-mobile-burger sl-flex"
+        aria-label="Open navigation menu"
+      >
+        <Icon name="bars" class="open-menu" />
+        <Icon name="close" class="close-menu" />
+      </button>
+
+      <div popover="auto" id="sipa__mobile-nav" class="sipa-mobile-drawer">
+        <nav class="sipa-mobile-links" aria-label="Mobile navigation">
+          {mobileLinks.map((link) => (
+            <a
+              href={link.href}
+              class="sipa-mobile-link"
+              aria-current={link.active ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+        <div class="sipa-mobile-prefs sl-flex">
+          <div class="sipa-mobile-social sl-flex"><SocialIcons /></div>
+          <ThemeSelect />
+          <LanguageSelect />
+        </div>
+      </div>
+    </div>
+  )}
+</div>
+
+<style>
+  @layer starlight.core {
+    .header {
+      display: flex;
+      gap: var(--sl-nav-gap);
+      justify-content: space-between;
+      align-items: center;
+      height: 100%;
+    }
+
+    .title-wrapper {
+      overflow: clip;
+      padding: 0.25rem;
+      margin: -0.25rem;
+      min-width: 0;
+    }
+
+    .search-wrapper {
+      min-width: 0;
+    }
+
+    .right-group,
+    .social-icons {
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .social-icons::after {
+      content: '';
+      height: 2rem;
+      border-inline-end: 1px solid var(--sl-color-gray-5);
+    }
+
+    .sipa-top-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      padding-inline-end: 1rem;
+      border-inline-end: 1px solid var(--sl-color-gray-5);
+      height: 2rem;
+    }
+
+    .sipa-top-nav-link {
+      color: var(--sl-color-gray-1);
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 0.2rem 0;
+      border-bottom: 2px solid transparent;
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+
+    .sipa-top-nav-link:hover {
+      color: var(--sl-color-text-accent);
+    }
+
+    .sipa-top-nav-link[aria-current='page'] {
+      color: var(--sipa-yellow);
+      border-bottom-color: var(--sipa-yellow);
+    }
+
+    :global(:root[data-theme='light']) .sipa-top-nav-link[aria-current='page'] {
+      color: var(--sipa-green-dark);
+      border-bottom-color: var(--sipa-green-dark);
+    }
+
+    /* Mobile burger & popover drawer for splash pages (no sidebar) */
+    .sipa-mobile-nav-wrap {
+      flex-shrink: 0;
+    }
+
+    .sipa-mobile-burger {
+      border: 0;
+      border-radius: 50%;
+      width: var(--sl-menu-button-size);
+      height: var(--sl-menu-button-size);
+      padding: 0.5rem;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--sl-color-white);
+      color: var(--sl-color-black);
+      box-shadow: var(--sl-shadow-md);
+      cursor: pointer;
+    }
+
+    .sipa-mobile-burger:has(+ :popover-open) {
+      background-color: var(--sl-color-gray-2);
+      box-shadow: none;
+    }
+
+    .sipa-mobile-burger:has(+ :popover-open) .open-menu {
+      display: none;
+    }
+
+    .sipa-mobile-burger:not(:has(+ :popover-open)) .close-menu {
+      display: none;
+    }
+
+    :global(:root[data-theme='light']) .sipa-mobile-burger {
+      background-color: var(--sl-color-white);
+      color: var(--sl-color-black);
+    }
+
+    :global(:root[data-theme='light']) .sipa-mobile-burger:has(+ :popover-open) {
+      background-color: var(--sl-color-gray-5);
+      color: var(--sl-color-white);
+    }
+
+    .sipa-mobile-drawer {
+      border: unset;
+      margin: 0;
+      padding: 0.75rem 1.25rem 1rem;
+      position: fixed;
+      inset-block-start: var(--sl-nav-height);
+      inset-inline: 0;
+      width: 100%;
+      max-width: 100%;
+      background-color: var(--sl-color-bg-nav);
+      color: var(--sl-color-white);
+      border-bottom: 1px solid var(--sl-color-hairline);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+      z-index: var(--sl-z-index-menu);
+    }
+
+    .sipa-mobile-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding-bottom: 0.85rem;
+    }
+
+    .sipa-mobile-link {
+      display: block;
+      padding: 0.65rem 0.85rem;
+      border-radius: 0.55rem;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--sl-color-gray-1);
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .sipa-mobile-link:hover {
+      background-color: var(--sl-color-gray-6);
+      color: var(--sl-color-text-accent);
+    }
+
+    .sipa-mobile-link[aria-current='page'] {
+      background: rgba(97, 165, 23, 0.18);
+      color: var(--sipa-green-bright);
+    }
+
+    :global(:root[data-theme='light']) .sipa-mobile-link[aria-current='page'] {
+      background: rgba(97, 165, 23, 0.14);
+      color: var(--sipa-green-dark);
+    }
+
+    .sipa-mobile-prefs {
+      justify-content: space-between;
+      flex-wrap: wrap;
+      align-items: center;
+      border-top: 1px solid var(--sl-color-hairline);
+      column-gap: 1rem;
+      padding-top: 0.75rem;
+    }
+
+    .sipa-mobile-social {
+      margin-inline-end: auto;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    @media (min-width: 50rem) {
+      :global(:root[data-has-sidebar]) {
+        --__sidebar-pad: calc(2 * var(--sl-nav-pad-x));
+      }
+      :global(:root:not([data-has-toc])) {
+        --__toc-width: 0rem;
+      }
+      .header {
+        --__sidebar-width: max(0rem, var(--sl-content-inline-start, 0rem) - var(--sl-nav-pad-x));
+        --__main-column-fr: calc(
+          (
+              100% + var(--__sidebar-pad, 0rem) - var(--__toc-width, var(--sl-sidebar-width)) -
+                (2 * var(--__toc-width, var(--sl-nav-pad-x))) - var(--sl-content-inline-start, 0rem) -
+                var(--sl-content-width)
+            ) / 2
+        );
+        display: grid;
+        grid-template-columns:
+          minmax(
+            calc(var(--__sidebar-width) + max(0rem, var(--__main-column-fr) - var(--sl-nav-gap))),
+            auto
+          )
+          1fr
+          auto;
+        align-content: center;
+      }
+    }
+  }
+</style>

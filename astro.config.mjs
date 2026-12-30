@@ -26,9 +26,14 @@ export default defineConfig({
         { icon: 'stackOverflow', label: 'Stack Overflow', href: 'https://stackoverflow.com/questions/tagged/sipa-js' },
       ],
       customCss: ['./src/styles/custom.css'],
+      components: {
+        Header: './src/components/overrides/Header.astro',
+        MobileMenuFooter: './src/components/overrides/MobileMenuFooter.astro',
+      },
       plugins: [
         starlightBlog({
           title: 'Blog',
+          navigation: 'none',
           authors: {
             sipa: {
               name: 'Sipa',
