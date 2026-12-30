@@ -1,4 +1,6 @@
 ---
+const { standalone = false } = Astro.props;
+
 const ComparisonRows = [
   {
     feature: 'Compilation Time (Dev Mode)',
@@ -115,10 +117,10 @@ const ComparisonRows = [
 ];
 ---
 
-<section class="sipa-comparison not-content">
+<section class:list={['sipa-comparison', 'not-content', standalone && 'sipa-comparison--standalone']}>
   <div class="sipa-container">
     <header class="sipa-section-head">
-      <span class="sipa-section-tag">Comparison</span>
+      {!standalone && <span class="sipa-section-tag">Comparison</span>}
       <h2>Why SIPA? Native JavaScript. No Framework Lock-In.</h2>
       <p>
         SIPA embraces modern web standards instead of introducing another proprietary ecosystem.
@@ -188,6 +190,22 @@ const ComparisonRows = [
   .sipa-comparison {
     padding: 4.5rem 0;
     background: var(--sl-color-bg);
+  }
+
+  .sipa-comparison--standalone {
+    padding: 0.5rem 0 2rem;
+    background: transparent;
+  }
+
+  .sipa-comparison--standalone .sipa-container {
+    padding: 0;
+    max-width: none;
+  }
+
+  .sipa-comparison--standalone .sipa-section-head {
+    text-align: left;
+    max-width: none;
+    margin: 0 0 1.5rem;
   }
 
   .sipa-section-head {

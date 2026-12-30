@@ -1,0 +1,256 @@
+---
+---
+
+<section class="sipa-structure not-content">
+  <div class="sipa-container">
+    <header class="sipa-structure-head">
+      <span class="sipa-structure-tag">Project Structure</span>
+      <h2>Simple, predictable file layout.</h2>
+      <p>
+        Every layout, page, and element keeps its HTML, JavaScript, and (S)CSS right next to each
+        other—easy to find, easy to debug, and zero bundler gymnastics.
+      </p>
+    </header>
+
+    <div class="sipa-structure-grid">
+      <div class="sipa-tree-card">
+        <div class="sipa-tree-head">
+          <svg class="sipa-tree-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          </svg>
+          <span class="sipa-tree-title">my-sipa-app/</span>
+          <span class="sipa-tree-badge">sipa new</span>
+        </div>
+
+        <pre class="sipa-tree-pre"><code><span class="tr-dir">app/</span>
+├── <span class="tr-file">index.html</span>                <span class="tr-cmt"># auto-indexed entry point</span>
+├── <span class="tr-dir">assets/</span>
+│   ├── <span class="tr-dir">elements/</span>
+│   │   └── <span class="tr-dir">counter-card/</span>     <span class="tr-cmt"># SipaElement (HMR live)</span>
+│   │       ├── <span class="tr-js">counter-card.js</span>
+│   │       └── <span class="tr-css">counter-card.scss / .css</span>
+│   ├── <span class="tr-dir">js/</span>                   <span class="tr-cmt"># shared app scripts</span>
+│   ├── <span class="tr-dir">style/</span>                <span class="tr-cmt"># global app.scss / .css</span>
+│   └── <span class="tr-dir">lib/</span>                  <span class="tr-cmt"># Sipa, Eta, morphdom &amp; vendor libs</span>
+├── <span class="tr-dir">config/</span>                   <span class="tr-cmt"># config.js, hooks.js, init.js</span>
+└── <span class="tr-dir">views/</span>
+    ├── <span class="tr-dir">layouts/</span>
+    │   └── <span class="tr-dir">default/</span>          <span class="tr-cmt"># app shell layout</span>
+    │       ├── <span class="tr-html">default.html</span>
+    │       ├── <span class="tr-js">default.js</span>
+    │       └── <span class="tr-css">default.scss / .css</span>
+    └── <span class="tr-dir">pages/</span>
+        └── <span class="tr-dir">welcome/</span>          <span class="tr-cmt"># page view</span>
+            ├── <span class="tr-html">welcome.html</span>
+            ├── <span class="tr-js">welcome.js</span>
+            └── <span class="tr-css">welcome.scss / .css</span>
+<span class="tr-file">sipa.json</span>                     <span class="tr-cmt"># dev server, HMR &amp; build config</span></code></pre>
+      </div>
+
+      <div class="sipa-structure-notes">
+        <div class="sipa-note-card">
+          <h3>Layouts &amp; Pages in <code>app/views/</code></h3>
+          <p>
+            Each layout (like <code>default</code>) and page (like <code>welcome</code>) lives in
+            its own folder with its matching <code>.html</code>, <code>.js</code>, and
+            <code>.scss</code> / <code>.css</code> files side by side.
+          </p>
+        </div>
+
+        <div class="sipa-note-card">
+          <h3>Reusable <code>SipaElement</code> Modules</h3>
+          <p>
+            Custom Elements sit in <code>app/assets/elements/</code> with their stylesheets right
+            beside them and patch live in place on save via <code>SipaHmr</code>.
+          </p>
+        </div>
+
+        <div class="sipa-note-card">
+          <h3>Automatic Script &amp; Style Wiring</h3>
+          <p>
+            Scaffold views with <code>sipa g page welcome</code> or
+            <code>sipa g layout default</code>—Sipa updates <code>app/index.html</code> and compiles
+            SCSS automatically during development.
+          </p>
+        </div>
+
+        <div class="sipa-structure-actions">
+          <a href="/docs/guides/guides-basics/create-a-new-project/" class="sipa-btn sipa-btn-primary">
+            Create a New Project &rarr;
+          </a>
+          <a href="/docs/guides/guides-basics/sipa-cli/" class="sipa-btn sipa-btn-ghost">
+            Sipa CLI
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sipa-structure {
+    padding: 4.5rem 0;
+    background: var(--sl-color-bg);
+    border-top: 1px solid var(--sl-color-hairline);
+  }
+
+  .sipa-structure-head {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 2.5rem;
+    text-wrap: balance;
+  }
+
+  .sipa-structure-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sipa-green-bright);
+    margin-bottom: 0.55rem;
+  }
+
+  :root[data-theme='light'] .sipa-structure-tag {
+    color: var(--sipa-green-dark);
+  }
+
+  .sipa-structure-head h2 {
+    margin: 0 0 0.7rem 0;
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+    letter-spacing: -0.025em;
+    color: var(--sl-color-white);
+  }
+
+  .sipa-structure-head p {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: var(--sl-color-gray-2);
+  }
+
+  .sipa-structure-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    gap: 1.75rem;
+    align-items: stretch;
+  }
+
+  .sipa-tree-card {
+    background: #101315;
+    border: 1px solid rgba(138, 212, 44, 0.28);
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sipa-tree-head {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.72rem 1rem;
+    background: #171b1e;
+    border-bottom: 1px solid #262d30;
+    font-family: var(--sl-font-mono);
+    font-size: 0.78rem;
+    color: #cbd5d0;
+  }
+
+  .sipa-tree-icon {
+    color: var(--sipa-yellow);
+    flex-shrink: 0;
+  }
+
+  .sipa-tree-title {
+    flex: 1;
+    font-weight: 600;
+  }
+
+  .sipa-tree-badge {
+    padding: 0.14rem 0.52rem;
+    border-radius: 999px;
+    background: rgba(255, 192, 5, 0.14);
+    border: 1px solid rgba(255, 192, 5, 0.4);
+    color: #ffe082;
+    font-weight: 700;
+    font-size: 0.69rem;
+  }
+
+  .sipa-tree-pre {
+    margin: 0;
+    padding: 1.2rem 1.3rem;
+    overflow-x: auto;
+    font-family: var(--sl-font-mono);
+    font-size: 0.82rem;
+    line-height: 1.62;
+    color: #9ba6a1;
+    background: transparent;
+    border: none;
+    flex: 1;
+  }
+
+  .tr-dir { color: #ffd54f; font-weight: 600; }
+  .tr-file { color: #e6ebe8; font-weight: 500; }
+  .tr-html { color: #c79cff; }
+  .tr-js { color: #ffe07d; }
+  .tr-css { color: #9be15d; }
+  .tr-cmt { color: #7d8983; }
+
+  .sipa-structure-notes {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .sipa-note-card {
+    background: var(--sl-color-gray-6);
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.85rem;
+    padding: 1.15rem 1.25rem;
+  }
+
+  .sipa-note-card h3 {
+    margin: 0 0 0.4rem 0;
+    font-size: 1rem;
+    color: var(--sl-color-white);
+  }
+
+  .sipa-note-card p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.58;
+    color: var(--sl-color-gray-2);
+  }
+
+  .sipa-note-card code {
+    background: var(--sl-color-bg-inline-code);
+    color: var(--sipa-green-bright);
+    padding: 0.08rem 0.34rem;
+    border-radius: 0.28rem;
+    font-size: 0.85em;
+  }
+
+  :root[data-theme='light'] .sipa-note-card code {
+    color: var(--sipa-green-dark);
+  }
+
+  .sipa-structure-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: auto;
+    padding-top: 0.35rem;
+  }
+
+  @media (max-width: 920px) {
+    .sipa-structure {
+      padding: 3.25rem 0;
+    }
+
+    .sipa-structure-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

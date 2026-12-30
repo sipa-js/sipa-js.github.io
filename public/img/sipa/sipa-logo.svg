@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8.4666665 8.4666665" width="96" height="96">
+  <rect fill="#2e3436" stroke="#ffc005" stroke-width="0.513405" paint-order="stroke fill markers" width="7.9453807" height="7.9453902" x="0.26458332" y="0.26458332" />
+  <g transform="matrix(0.26458333,0,0,0.26458333,-81.75625,-87.047915)">
+    <g transform="matrix(0.59999989,0,0,0.59999989,146.90004,138.60003)">
+      <rect fill="#ffc005" width="22" height="4" x="286" y="324" />
+      <rect fill="#ffc005" width="22" height="4" x="286" y="342" />
+      <rect fill="#ffc005" width="22" height="4" x="286" y="360" />
+      <rect fill="#ffc005" width="22" height="4" x="324" y="-290" transform="rotate(90)" />
+      <rect fill="#ffc005" width="22" height="4" x="342" y="-308" transform="rotate(90)" />
+      <rect fill="#ffc005" width="11.234416" height="4" x="-335.23444" y="-308" transform="matrix(0,-1,-1,0,0,0)" />
+      <rect fill="#ffc005" width="11.234416" height="4" x="-364" y="-290" transform="matrix(0,-1,-1,0,0,0)" />
+    </g>
+  </g>
+</svg>

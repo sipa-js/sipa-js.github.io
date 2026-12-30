@@ -166,6 +166,11 @@ body:has(.sipa-landing) .content-panel:first-of-type:has(h1#_top) {
   display: none;
 }
 
+/* Widen doc pane comfortably on standalone framework comparison table page */
+main:has(.sipa-comparison--standalone) .sl-container {
+  max-width: 1080px;
+}
+
 /* Shared landing utilities */
 .sipa-container {
   width: 100%;

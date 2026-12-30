@@ -51,6 +51,7 @@ export default defineConfig({
                   items: [
                     { label: 'Overview', slug: 'docs/guides/overview' },
                     { label: 'History & Why Sipa', slug: 'docs/guides/history-and-why' },
+                    { label: 'Framework Comparison', slug: 'docs/guides/framework-comparison' },
                     { label: 'Installation', slug: 'docs/guides/installation' },
                   ],
                 },

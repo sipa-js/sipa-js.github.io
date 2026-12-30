@@ -6,7 +6,7 @@
     <div class="sipa-philosophy-grid">
       <article class="sipa-card">
         <div class="sipa-card-media">
-          <img src="/img/pages/home/001_frameworks.png" alt="JavaScript framework hype" width="180" height="180" />
+          <img src="/img/pages/home/001_frameworks.svg" alt="JavaScript framework hype" width="180" height="180" />
         </div>
         <h3>JavaScript framework hype</h3>
         <p>
@@ -25,7 +25,7 @@
 
       <article class="sipa-card">
         <div class="sipa-card-media">
-          <img src="/img/pages/home/002_web_standards.png" alt="Web standards first" width="180" height="180" />
+          <img src="/img/pages/home/002_web_standards.svg" alt="Web standards first" width="180" height="180" />
         </div>
         <h3>Why Sipa?</h3>
         <p>
@@ -34,8 +34,8 @@
         </p>
         <p>
           With <strong>SipaElement</strong>, components are native Custom Elements using Light DOM,
-          fast <strong>Eta v4</strong> templates, and <strong>morphdom</strong> — plus instant
-          <strong>Hot Live Reload</strong> that keeps your runtime state intact on save.
+          fast <strong>Eta v4</strong> templates, and <strong>morphdom</strong> &mdash; plus
+          instant&#32;<strong>Hot Live Reload</strong> that keeps your runtime state intact on save.
         </p>
         <p>
           A framework that gives you a frame without forcing you into it—so programming feels fun
@@ -45,7 +45,7 @@
 
       <article class="sipa-card">
         <div class="sipa-card-media">
-          <img src="/img/pages/home/003_tools.png" alt="Sipa main features" width="180" height="180" />
+          <img src="/img/pages/home/003_tools.svg" alt="Sipa main features" width="180" height="180" />
         </div>
         <h3>Main features</h3>
         <ul>
@@ -63,6 +63,22 @@
           Getting started &rarr;
         </a>
       </article>
+    </div>
+
+    <div class="sipa-compare-banner">
+      <div class="sipa-compare-copy">
+        <span class="sipa-compare-tag">SIPA vs. React, Vue &amp; Angular</span>
+        <h3>See how Sipa compares side by side</h3>
+        <div class="sipa-compare-chips">
+          <span>&#9889; 0.0s Dev Compile</span>
+          <span>&#10060; Zero Build Pipeline</span>
+          <span>&#127919; 1:1 Debugging</span>
+          <span>&#9989; No Lock-In</span>
+        </div>
+      </div>
+      <a href="/docs/guides/framework-comparison/" class="sipa-btn sipa-btn-secondary sipa-compare-cta">
+        View Feature Matrix &rarr;
+      </a>
     </div>
   </div>
 </section>
@@ -103,8 +119,8 @@
   }
 
   .sipa-card-media img {
-    width: 156px;
-    height: 156px;
+    width: 168px;
+    height: 168px;
     object-fit: contain;
   }
 
@@ -155,9 +171,69 @@
     background: rgba(255, 192, 5, 0.28);
   }
 
+  .sipa-compare-banner {
+    margin-top: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.5rem 1.75rem;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, rgba(20, 23, 25, 0.85) 0%, rgba(28, 36, 22, 0.78) 100%);
+    border: 1px solid rgba(138, 212, 44, 0.34);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+  }
+
+  .sipa-compare-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .sipa-compare-tag {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sipa-green-bright);
+  }
+
+  .sipa-compare-banner h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: #ffffff;
+  }
+
+  .sipa-compare-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.65rem;
+    margin-top: 0.15rem;
+  }
+
+  .sipa-compare-chips span {
+    font-size: 0.8rem;
+    color: #dce5df;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .sipa-compare-cta {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
   @media (max-width: 960px) {
     .sipa-philosophy-grid {
       grid-template-columns: 1fr;
+    }
+
+    .sipa-compare-banner {
+      flex-direction: column;
+      align-items: flex-start;
     }
   }
 </style>

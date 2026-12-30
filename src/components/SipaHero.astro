@@ -7,18 +7,25 @@
 
   <div class="sipa-container sipa-hero-grid">
     <div class="sipa-hero-copy">
-      <div class="sipa-eyebrow">
+      <a href="/blog/2026-12-30-introducing-sipa-element-and-hot-live-reload/" class="sipa-eyebrow">
         <span class="sipa-dot" aria-hidden="true"></span>
-        <span>SipaElement &amp; Hot Live Reload are here</span>
-      </div>
+        <span><strong>New:</strong> SipaElement &amp; Hot Live Reload</span>
+        <span class="sipa-eyebrow-more">Read more &rarr;</span>
+      </a>
 
-      <img
-        src="/img/sipa/logo_doc.svg"
-        alt="SIPA logo"
-        class="sipa-hero-logo"
-        width="440"
-        height="130"
-      />
+      <div class="sipa-hero-brand">
+        <img
+          src="/img/sipa/sipa-logo.svg"
+          alt="SIPA"
+          class="sipa-hero-mark"
+          width="84"
+          height="84"
+        />
+        <div class="sipa-hero-brand-text">
+          <span class="sipa-hero-wordmark">SIPA</span>
+          <span class="sipa-hero-brand-sub">Web Framework</span>
+        </div>
+      </div>
 
       <h1 class="sipa-hero-title">
         Native JavaScript.<br />
@@ -62,9 +69,12 @@
     <div class="sipa-hero-showcase">
       <div class="sipa-code-card">
         <div class="sipa-code-card-head">
-          <div class="sipa-window-dots" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </div>
+          <svg class="sipa-file-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <polyline points="10 13 8 15 10 17"></polyline>
+            <polyline points="14 13 16 15 14 17"></polyline>
+          </svg>
           <span class="sipa-filename">assets/elements/counter-card/counter-card.js</span>
           <span class="sipa-hmr-pill">HMR Live</span>
         </div>
@@ -159,15 +169,40 @@
   .sipa-eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.32rem 0.85rem;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    padding: 0.36rem 0.9rem;
     border-radius: 999px;
     background: rgba(97, 165, 23, 0.16);
-    border: 1px solid rgba(138, 212, 44, 0.4);
+    border: 1px solid rgba(138, 212, 44, 0.42);
     color: #d7f5a6;
-    font-size: 0.82rem;
-    font-weight: 600;
-    margin-bottom: 1.25rem;
+    font-size: 0.84rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    text-decoration: none !important;
+    transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+  }
+
+  .sipa-eyebrow strong {
+    color: #f4f6f4;
+    font-weight: 700;
+  }
+
+  .sipa-eyebrow-more {
+    color: var(--sipa-yellow);
+    font-weight: 700;
+    margin-left: 0.15rem;
+    transition: transform 150ms ease;
+  }
+
+  .sipa-eyebrow:hover {
+    background: rgba(97, 165, 23, 0.25);
+    border-color: rgba(138, 212, 44, 0.72);
+    transform: translateY(-1px);
+  }
+
+  .sipa-eyebrow:hover .sipa-eyebrow-more {
+    transform: translateX(3px);
   }
 
   .sipa-dot {
@@ -176,16 +211,45 @@
     border-radius: 999px;
     background: var(--sipa-yellow);
     box-shadow: 0 0 10px var(--sipa-yellow);
+    flex-shrink: 0;
   }
 
-  .sipa-hero-logo {
+  .sipa-hero-brand {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+    margin: 0 0 1.5rem 0;
+  }
+
+  .sipa-hero-mark {
     display: block;
-    width: min(300px, 76%);
-    height: auto;
-    margin: 0 0 1.25rem 0;
-    border-radius: 0.75rem;
-    border: 1px solid rgba(255, 192, 5, 0.26);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+    border-radius: 0.35rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), 0 0 28px rgba(255, 192, 5, 0.18);
+  }
+
+  .sipa-hero-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    gap: 0.35rem;
+  }
+
+  .sipa-hero-wordmark {
+    font-size: clamp(2.3rem, 3.8vw, 3.05rem);
+    font-weight: 900;
+    letter-spacing: 0.09em;
+    color: #ffffff;
+  }
+
+  .sipa-hero-brand-sub {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--sipa-green-bright);
   }
 
   .sipa-hero-title {
@@ -303,21 +367,10 @@
     color: #9ba6a1;
   }
 
-  .sipa-window-dots {
-    display: flex;
-    gap: 0.38rem;
+  .sipa-file-icon {
+    color: var(--sipa-green-bright);
+    flex-shrink: 0;
   }
-
-  .sipa-window-dots span {
-    width: 0.62rem;
-    height: 0.62rem;
-    border-radius: 999px;
-    background: #394246;
-  }
-
-  .sipa-window-dots span:nth-child(1) { background: #ef5350; }
-  .sipa-window-dots span:nth-child(2) { background: var(--sipa-yellow); }
-  .sipa-window-dots span:nth-child(3) { background: var(--sipa-green); }
 
   .sipa-filename {
     overflow: hidden;
@@ -370,6 +423,10 @@
     .sipa-hero-grid {
       grid-template-columns: 1fr;
       gap: 2.25rem;
+    }
+    .sipa-hero-mark {
+      width: 64px;
+      height: 64px;
     }
   }
 </style>
