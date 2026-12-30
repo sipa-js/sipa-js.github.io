@@ -3,6 +3,10 @@ title: SipaOnsenPage
 description: "Navigation and page loader API for mobile OnsenUI projects."
 ---
 
+:::caution[Deprecated]
+`SipaOnsenPage` is deprecated for new mobile projects. Use [SipaIonicPage](/docs/api/sipaionicpage/) and the [Mobile (Ionic) guides](/docs/guides/mobile/overview/) instead.
+:::
+
 SipaOnsenPage
 
 Tool class with page loader with included router for OnsenUI (mobile).

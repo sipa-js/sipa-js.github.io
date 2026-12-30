@@ -3,6 +3,10 @@ title: SipaOnsenHooks
 description: "Application lifecycle hooks for mobile OnsenUI pages and layouts."
 ---
 
+:::caution[Deprecated]
+`SipaOnsenHooks` is deprecated for new mobile projects. Use [SipaIonicHooks](/docs/api/sipaionichooks/) and the [Mobile (Ionic) guides](/docs/guides/mobile/overview/) instead.
+:::
+
 <a name="SipaOnsenHooks"></a>
 
 SipaOnsenHooks

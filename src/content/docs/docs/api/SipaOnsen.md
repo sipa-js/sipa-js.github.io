@@ -3,6 +3,10 @@ title: SipaOnsen
 description: "OnsenUI integration entry point for mobile Sipa projects."
 ---
 
+:::caution[Deprecated]
+`SipaOnsen` is deprecated for new mobile projects. Use [SipaIonic](/docs/api/sipaionic/) and the [Mobile (Ionic) guides](/docs/guides/mobile/overview/) instead.
+:::
+
 <a name="SipaOnsen"></a>
 
 SipaOnsen
