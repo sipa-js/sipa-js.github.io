@@ -1,0 +1,72 @@
+---
+title: "Installation"
+description: "Install Node.js and the Sipa CLI globally."
+sidebar:
+  order: 3
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+## Requirements
+
+Before you can start with the installation of Sipa itself, you need have to be installed
+
+- [Node.js](https://nodejs.org/en/download/) runtime version 18.x or above
+
+When installed, you can check if it has been succeeded successfully, by running the following on the command line:
+
+```bash
+node -v
+```
+
+You should get a output of the node version like this
+
+```bash
+v18.20.0
+```
+
+## Install Sipa CLI tools
+
+Sipa provides a simple but powerful set of command line (CLI) tools to make developing web apps comfortable and fun.
+
+### npm vs Yarn
+
+You can install Sipa by using npm or Yarn. npm is the default node package manager. But many people prefer using yarn as it is usually working much faster and gives a better user experience. If you are not sure what to use, then use npm.
+
+:::note
+If you want to find out more about Yarn, you can find more information about it and how to install it, in its official [docs](https://classic.yarnpkg.com/en/docs).
+:::
+
+<Tabs syncKey="pkg-manager">
+  <TabItem label="npm">
+```bash
+npm install -g sipa
+```
+  </TabItem>
+  <TabItem label="yarn">
+```bash
+yarn global add sipa
+```
+  </TabItem>
+</Tabs>
+
+## Check Sipa installation
+
+After installing Sipa with the command of the previous section, you can check if its CLI is available on the command line:
+
+```bash
+sipa -v
+```
+
+You should get a response like this:
+```bash
+sipa 0.9.53 @ 2026-04-28T08:22:09.154Z
+```
+
+:::caution
+If you get an error instead, that the command does not exist and used Yarn to install Sipa, ensure that the Yarn bin directory is added to the `PATH` variable as [described in the Yarn docs](https://classic.yarnpkg.com/en/docs/cli/global#adding-the-install-location-to-your-path).
+:::
+
+Run `sipa help` for more information.
+
+Then you can continue with the [Sipa CLI](/docs/guides/guides-basics/sipa-cli/).

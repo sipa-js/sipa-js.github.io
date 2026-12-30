@@ -1,0 +1,375 @@
+---
+---
+
+<section class="sipa-hero not-content">
+  <div class="sipa-hero-glow sipa-hero-glow--green" aria-hidden="true"></div>
+  <div class="sipa-hero-glow sipa-hero-glow--yellow" aria-hidden="true"></div>
+
+  <div class="sipa-container sipa-hero-grid">
+    <div class="sipa-hero-copy">
+      <div class="sipa-eyebrow">
+        <span class="sipa-dot" aria-hidden="true"></span>
+        <span>SipaElement &amp; Hot Live Reload are here</span>
+      </div>
+
+      <img
+        src="/img/sipa/logo_doc.svg"
+        alt="SIPA logo"
+        class="sipa-hero-logo"
+        width="440"
+        height="130"
+      />
+
+      <h1 class="sipa-hero-title">
+        Native JavaScript.<br />
+        <span>Zero Build Required.</span><br />
+        Maximum Freedom.
+      </h1>
+
+      <p class="sipa-hero-subtitle">
+        Particularly simple old-school single-page lightweight web framework for clever JavaScript
+        developers. The code you write <strong>is</strong> the code you run &amp; debug in the browser.
+      </p>
+
+      <div class="sipa-hero-actions">
+        <a href="/docs/guides/overview/" class="sipa-btn sipa-btn-primary">
+          Get Started &rarr;
+        </a>
+        <a href="/docs/guides/elements/sipa-element/" class="sipa-btn sipa-btn-secondary">
+          Explore SipaElement
+        </a>
+        <a href="/docs/api/sipa/" class="sipa-btn sipa-btn-ghost">
+          API Reference
+        </a>
+      </div>
+
+      <div class="sipa-install-bar" role="group" aria-label="Install Sipa CLI">
+        <span class="sipa-prompt">$</span>
+        <code id="sipa-install-cmd">npm install -g sipa</code>
+        <button type="button" class="sipa-copy-btn" data-copy="npm install -g sipa">
+          Copy
+        </button>
+      </div>
+
+      <div class="sipa-hero-badges">
+        <span>&#9889; 0.0s Dev Compile</span>
+        <span>&#128293; Element HMR</span>
+        <span>&#129516; Light DOM + Eta + morphdom</span>
+        <span>&#129514; Vitest Browser Mode</span>
+      </div>
+    </div>
+
+    <div class="sipa-hero-showcase">
+      <div class="sipa-code-card">
+        <div class="sipa-code-card-head">
+          <div class="sipa-window-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="sipa-filename">assets/elements/counter-card/counter-card.js</span>
+          <span class="sipa-hmr-pill">HMR Live</span>
+        </div>
+        <pre class="sipa-code-pre"><code><span class="tok-kw">class</span> <span class="tok-cls">CounterCard</span> <span class="tok-kw">extends</span> <span class="tok-cls">SipaElement</span> &#123;
+  <span class="tok-kw">static</span> defaults = &#123;
+    label: <span class="tok-str">'Clicks'</span>,
+    count: <span class="tok-num">0</span>,
+  &#125;;
+
+  <span class="tok-fn">increment</span>() &#123;
+    <span class="tok-kw">this</span>.update(&#123; count: <span class="tok-kw">this</span>.state.count + <span class="tok-num">1</span> &#125;);
+  &#125;
+
+  <span class="tok-fn">template</span>() &#123;
+    <span class="tok-kw">return</span> <span class="tok-str">`
+      &lt;button onclick="instance(this).increment()"&gt;
+        &lt;%= it.label %&gt;: &lt;strong&gt;&lt;%= it.count %&gt;&lt;/strong&gt;
+      &lt;/button&gt;
+    `</span>;
+  &#125;
+&#125;
+
+<span class="tok-cls">SipaElement</span>.<span class="tok-fn">define</span>(<span class="tok-cls">CounterCard</span>);</code></pre>
+        <div class="sipa-code-card-foot">
+          <span>Pure JS &bull; No transpiler &bull; State preserved on save</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  document.querySelectorAll('.sipa-copy-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const value = btn.getAttribute('data-copy');
+      if (!value || !navigator.clipboard) return;
+      navigator.clipboard.writeText(value).then(() => {
+        const original = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => {
+          btn.textContent = original;
+        }, 1600);
+      });
+    });
+  });
+</script>
+
+<style>
+  .sipa-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(155deg, #1b2022 0%, #242a2c 55%, #161a1c 100%);
+    color: #f4f6f4;
+    padding: 4.5rem 0 4rem;
+    border-bottom: 1px solid rgba(255, 192, 5, 0.22);
+  }
+
+  .sipa-hero-glow {
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(90px);
+    pointer-events: none;
+    opacity: 0.34;
+  }
+
+  .sipa-hero-glow--green {
+    width: 460px;
+    height: 460px;
+    background: var(--sipa-green);
+    top: -160px;
+    left: -100px;
+  }
+
+  .sipa-hero-glow--yellow {
+    width: 380px;
+    height: 380px;
+    background: var(--sipa-yellow);
+    bottom: -150px;
+    right: -60px;
+    opacity: 0.22;
+  }
+
+  .sipa-hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+    gap: 2.75rem;
+    align-items: center;
+  }
+
+  .sipa-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.32rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(97, 165, 23, 0.16);
+    border: 1px solid rgba(138, 212, 44, 0.4);
+    color: #d7f5a6;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+  }
+
+  .sipa-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--sipa-yellow);
+    box-shadow: 0 0 10px var(--sipa-yellow);
+  }
+
+  .sipa-hero-logo {
+    display: block;
+    width: min(300px, 76%);
+    height: auto;
+    margin: 0 0 1.25rem 0;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(255, 192, 5, 0.26);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+  }
+
+  .sipa-hero-title {
+    margin: 0 0 1rem 0;
+    font-size: clamp(2.15rem, 4.2vw, 3.25rem);
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+  }
+
+  .sipa-hero-title span {
+    color: var(--sipa-yellow);
+  }
+
+  .sipa-hero-subtitle {
+    margin: 0 0 1.6rem 0;
+    max-width: 58ch;
+    font-size: 1.08rem;
+    line-height: 1.65;
+    color: #cfd6d2;
+  }
+
+  .sipa-hero-subtitle strong {
+    color: #ffffff;
+  }
+
+  .sipa-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .sipa-hero .sipa-btn-ghost {
+    color: #e4e9e6 !important;
+    border-color: rgba(255, 255, 255, 0.24);
+  }
+
+  .sipa-hero .sipa-btn-secondary {
+    color: var(--sipa-yellow) !important;
+    background: rgba(255, 192, 5, 0.14);
+    border-color: rgba(255, 192, 5, 0.5);
+  }
+
+  .sipa-install-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(10, 12, 13, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 0.75rem;
+    padding: 0.55rem 0.65rem 0.55rem 1rem;
+    font-family: var(--sl-font-mono);
+    font-size: 0.92rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .sipa-prompt {
+    color: var(--sipa-green-bright);
+    user-select: none;
+    font-weight: 700;
+  }
+
+  .sipa-install-bar code {
+    color: #f4f6f4;
+    background: transparent;
+    padding: 0;
+  }
+
+  .sipa-copy-btn {
+    background: rgba(255, 255, 255, 0.08);
+    color: #e1e5e2;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 0.45rem;
+    padding: 0.28rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+
+  .sipa-copy-btn:hover {
+    background: var(--sipa-green);
+    color: #ffffff;
+    border-color: var(--sipa-green);
+  }
+
+  .sipa-hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.25rem;
+    font-size: 0.85rem;
+    color: #b7c2bc;
+    font-weight: 500;
+  }
+
+  .sipa-code-card {
+    background: #101315;
+    border: 1px solid rgba(138, 212, 44, 0.3);
+    border-radius: 1rem;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 192, 5, 0.08);
+    overflow: hidden;
+  }
+
+  .sipa-code-card-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: #171b1e;
+    border-bottom: 1px solid #262d30;
+    font-family: var(--sl-font-mono);
+    font-size: 0.76rem;
+    color: #9ba6a1;
+  }
+
+  .sipa-window-dots {
+    display: flex;
+    gap: 0.38rem;
+  }
+
+  .sipa-window-dots span {
+    width: 0.62rem;
+    height: 0.62rem;
+    border-radius: 999px;
+    background: #394246;
+  }
+
+  .sipa-window-dots span:nth-child(1) { background: #ef5350; }
+  .sipa-window-dots span:nth-child(2) { background: var(--sipa-yellow); }
+  .sipa-window-dots span:nth-child(3) { background: var(--sipa-green); }
+
+  .sipa-filename {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+  }
+
+  .sipa-hmr-pill {
+    padding: 0.16rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(97, 165, 23, 0.2);
+    border: 1px solid rgba(138, 212, 44, 0.5);
+    color: #c8ee8e;
+    font-weight: 700;
+    font-size: 0.7rem;
+    white-space: nowrap;
+  }
+
+  .sipa-code-pre {
+    margin: 0;
+    padding: 1.25rem 1.35rem;
+    overflow-x: auto;
+    font-family: var(--sl-font-mono);
+    font-size: 0.86rem;
+    line-height: 1.62;
+    color: #e4e9e6;
+    background: transparent;
+    border: none;
+  }
+
+  .tok-kw { color: #ffd54f; font-weight: 600; }
+  .tok-cls { color: #9be15d; }
+  .tok-fn { color: #7cc7ff; }
+  .tok-str { color: #e2f5b4; }
+  .tok-num { color: #ffb74d; }
+
+  .sipa-code-card-foot {
+    padding: 0.65rem 1rem;
+    border-top: 1px solid #22282b;
+    background: #14181a;
+    color: #8f9b95;
+    font-size: 0.78rem;
+  }
+
+  @media (max-width: 960px) {
+    .sipa-hero {
+      padding: 3rem 0;
+    }
+    .sipa-hero-grid {
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+    }
+  }
+</style>

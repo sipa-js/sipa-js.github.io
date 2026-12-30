@@ -1,0 +1,341 @@
+---
+const ComparisonRows = [
+  {
+    feature: 'Compilation Time (Dev Mode)',
+    sipa: '⚡ 0.0s (Instant)',
+    react: '⏳ 1.5s - 5.0s',
+    vue: '⏳ 1.0s - 3.0s',
+    angular: '⏳ 3.0s - 10.0s+',
+  },
+  {
+    feature: 'Hot Reload / Refresh',
+    sipa: '⚡ Element HMR / Instant',
+    react: '~200ms - 500ms',
+    vue: '~100ms - 400ms',
+    angular: '~400ms - 1.5s',
+  },
+  {
+    feature: 'Build Pipeline Needed',
+    sipa: '❌ No (Optional for Production)',
+    react: '✅ Required',
+    vue: '✅ Required',
+    angular: '✅ Required',
+  },
+  {
+    feature: 'Debugging Accuracy',
+    sipa: '🎯 1:1 Source Code',
+    react: '🔍 Source Maps',
+    vue: '🔍 Source Maps',
+    angular: '🔍 Source Maps',
+  },
+  {
+    feature: 'Native JavaScript Usage',
+    sipa: '✅ Pure JavaScript',
+    react: '⚠️ JSX',
+    vue: '⚠️ Vue SFCs',
+    angular: '⚠️ Angular Templates',
+  },
+  {
+    feature: 'Framework-Specific Syntax',
+    sipa: '✅ None',
+    react: '⚠️ JSX + Hooks',
+    vue: '⚠️ Directives',
+    angular: '⚠️ Decorators + DI',
+  },
+  {
+    feature: 'Learning Curve for JavaScript Developers',
+    sipa: '🚀 Very Low',
+    react: '📚 Medium',
+    vue: '📚 Medium',
+    angular: '📚 High',
+  },
+  {
+    feature: 'Existing JavaScript Knowledge Reusable',
+    sipa: '✅ Immediately',
+    react: '⚠️ Partially',
+    vue: '⚠️ Partially',
+    angular: '⚠️ Requires Angular Concepts',
+  },
+  {
+    feature: 'JavaScript Skill Growth',
+    sipa: '✅ Learn and deepen real JavaScript',
+    react: '⚠️ Learn React patterns',
+    vue: '⚠️ Learn Vue patterns',
+    angular: '⚠️ Learn Angular ecosystem',
+  },
+  {
+    feature: 'Career Portability of Skills',
+    sipa: '✅ Works everywhere JavaScript is used',
+    react: '⚠️ React-centric expertise',
+    vue: '⚠️ Vue-centric expertise',
+    angular: '⚠️ Angular-centric expertise',
+  },
+  {
+    feature: 'Web Standards Alignment',
+    sipa: '✅ Very High (Custom Elements)',
+    react: '⚠️ Framework Abstraction',
+    vue: '⚠️ Framework Abstraction',
+    angular: '⚠️ Framework Abstraction',
+  },
+  {
+    feature: 'Project Structure',
+    sipa: '🧭 Lightweight Conventions',
+    react: '⚠️ Team Defined',
+    vue: '⚠️ Team Defined',
+    angular: '📐 Strongly Prescribed',
+  },
+  {
+    feature: 'Custom Theming',
+    sipa: '🎨 Native (S)CSS Freedom',
+    react: '✅ Flexible',
+    vue: '✅ Flexible',
+    angular: '⚠️ Framework-Oriented',
+  },
+  {
+    feature: 'External Library Integration',
+    sipa: '✅ Straightforward',
+    react: '⚠️ Framework Patterns',
+    vue: '⚠️ Framework Patterns',
+    angular: '⚠️ Angular Ecosystem Preferred',
+  },
+  {
+    feature: 'Vendor Lock-In Risk',
+    sipa: '✅ Minimal',
+    react: '⚠️ Medium',
+    vue: '⚠️ Medium',
+    angular: '⚠️ Higher',
+  },
+  {
+    feature: 'Node Modules Footprint',
+    sipa: '🌱 Lightweight',
+    react: '📦 Heavy',
+    vue: '📦 Heavy',
+    angular: '📦 Very Heavy',
+  },
+];
+---
+
+<section class="sipa-comparison not-content">
+  <div class="sipa-container">
+    <header class="sipa-section-head">
+      <span class="sipa-section-tag">Comparison</span>
+      <h2>Why SIPA? Native JavaScript. No Framework Lock-In.</h2>
+      <p>
+        SIPA embraces modern web standards instead of introducing another proprietary ecosystem.
+        Developers work with standard JavaScript, proven libraries, and lightweight conventions.
+        Skills learned in SIPA remain valuable across the entire JavaScript ecosystem.
+      </p>
+    </header>
+
+    <div class="sipa-callout">
+      <h3>Build applications with JavaScript, not with a framework-specific language.</h3>
+      <p>
+        SIPA focuses on web standards, native browser capabilities, and established libraries.
+        Developers spend their time learning JavaScript itself instead of memorizing
+        framework-specific concepts, APIs, and abstractions.
+      </p>
+    </div>
+
+    <div class="sipa-table-frame">
+      <table class="sipa-table">
+        <thead>
+          <tr>
+            <th>Feature / Metric</th>
+            <th class="sipa-col-highlight">🧬 SIPA</th>
+            <th>⚛️ React</th>
+            <th>💚 Vue</th>
+            <th>🅰️ Angular</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ComparisonRows.map((row) => (
+            <tr>
+              <td class="sipa-feature-name">{row.feature}</td>
+              <td class="sipa-col-highlight">
+                <span class="sipa-metric-good">{row.sipa}</span>
+              </td>
+              <td>{row.react}</td>
+              <td>{row.vue}</td>
+              <td>{row.angular}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sipa-callout sipa-callout--gold">
+      <h3>Key Takeaway</h3>
+      <p>
+        With SIPA, developers invest their time into learning actual JavaScript, browser APIs, and
+        web standards. Those skills stay valuable regardless of future technology trends. Many
+        frameworks require learning framework-specific concepts that provide less benefit outside
+        their own ecosystem.
+      </p>
+    </div>
+
+    <div class="sipa-comparison-cta">
+      <a href="/docs/guides/overview/" class="sipa-btn sipa-btn-primary">
+        Read the Guides &rarr;
+      </a>
+      <a href="/docs/guides/elements/migration-from-sipa-component/" class="sipa-btn sipa-btn-ghost">
+        SipaComponent &rarr; SipaElement
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sipa-comparison {
+    padding: 4.5rem 0;
+    background: var(--sl-color-bg);
+  }
+
+  .sipa-section-head {
+    text-align: center;
+    max-width: 840px;
+    margin: 0 auto 2rem;
+    text-wrap: balance;
+  }
+
+  .sipa-section-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sipa-green-bright);
+    margin-bottom: 0.55rem;
+  }
+
+  :root[data-theme='light'] .sipa-section-tag {
+    color: var(--sipa-green-dark);
+  }
+
+  .sipa-section-head h2 {
+    margin: 0 0 0.75rem 0;
+    font-size: clamp(1.65rem, 3vw, 2.3rem);
+    letter-spacing: -0.025em;
+    color: var(--sl-color-white);
+  }
+
+  .sipa-section-head p {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--sl-color-gray-2);
+  }
+
+  .sipa-callout {
+    background: var(--sl-color-gray-6);
+    border: 1px solid var(--sl-color-hairline);
+    border-left: 4px solid var(--sipa-green);
+    border-radius: 0.75rem;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+  }
+
+  .sipa-callout--gold {
+    border-left-color: var(--sipa-yellow);
+  }
+
+  .sipa-callout h3 {
+    margin: 0 0 0.4rem 0;
+    font-size: 1.1rem;
+    color: var(--sipa-green-bright);
+  }
+
+  .sipa-callout--gold h3 {
+    color: var(--sipa-yellow);
+  }
+
+  :root[data-theme='light'] .sipa-callout h3 {
+    color: var(--sipa-green-dark);
+  }
+
+  :root[data-theme='light'] .sipa-callout--gold h3 {
+    color: #8f6500;
+  }
+
+  .sipa-callout p {
+    margin: 0;
+    line-height: 1.6;
+    color: var(--sl-color-gray-2);
+  }
+
+  .sipa-table-frame {
+    overflow-x: auto;
+    border-radius: 0.9rem;
+    border: 1px solid var(--sl-color-hairline);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+    background: var(--sl-color-gray-6);
+  }
+
+  .sipa-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    margin: 0;
+    font-size: 0.94rem;
+  }
+
+  .sipa-table th,
+  .sipa-table td {
+    padding: 0.85rem 1.05rem;
+    border-bottom: 1px solid var(--sl-color-hairline);
+    color: var(--sl-color-gray-1);
+    vertical-align: middle;
+  }
+
+  .sipa-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .sipa-table thead th {
+    background: var(--sl-color-bg-nav);
+    font-weight: 700;
+    color: var(--sl-color-white);
+    white-space: nowrap;
+  }
+
+  .sipa-table tbody tr:hover {
+    background: rgba(97, 165, 23, 0.06);
+  }
+
+  .sipa-feature-name {
+    font-weight: 600;
+    color: var(--sl-color-white) !important;
+  }
+
+  .sipa-col-highlight {
+    background: rgba(255, 192, 5, 0.1);
+    border-left: 2px solid var(--sipa-yellow);
+    border-right: 2px solid var(--sipa-yellow);
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .sipa-table thead .sipa-col-highlight {
+    color: var(--sipa-yellow);
+    background: rgba(255, 192, 5, 0.16);
+  }
+
+  :root[data-theme='light'] .sipa-table thead .sipa-col-highlight {
+    color: #5c4200;
+  }
+
+  .sipa-metric-good {
+    color: var(--sipa-green-bright);
+  }
+
+  :root[data-theme='light'] .sipa-metric-good {
+    color: var(--sipa-green-dark);
+  }
+
+  .sipa-comparison-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+</style>

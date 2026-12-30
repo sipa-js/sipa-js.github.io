@@ -1,0 +1,243 @@
+/* SIPA brand palette & Starlight custom theme */
+:root {
+  --sipa-green: #61a517;
+  --sipa-green-bright: #8ad42c;
+  --sipa-green-dark: #4a7e12;
+  --sipa-yellow: #ffc005;
+  --sipa-yellow-light: #ffd54f;
+  --sipa-yellow-dark: #c98f00;
+  --sipa-slate: #2e3436;
+  --sipa-slate-deep: #141719;
+  --sipa-slate-surface: #1b1f22;
+  --sipa-slate-elevated: #22272b;
+
+  /* Starlight Dark Mode tokens (default) */
+  --sl-color-accent-low: #1e2d10;
+  --sl-color-accent: #7ec824;
+  --sl-color-accent-high: #c8ee8e;
+  --sl-color-white: #f4f6f4;
+  --sl-color-gray-1: #e1e5e2;
+  --sl-color-gray-2: #b9c2bc;
+  --sl-color-gray-3: #8a958f;
+  --sl-color-gray-4: #545e5b;
+  --sl-color-gray-5: #2e3436;
+  --sl-color-gray-6: #1b1f22;
+  --sl-color-black: #141719;
+  --sl-color-bg: #141719;
+  --sl-color-bg-nav: #181c1e;
+  --sl-color-bg-sidebar: #181c1e;
+  --sl-color-bg-inline-code: #23292c;
+  --sl-color-hairline: #2a3134;
+  --sl-color-hairline-light: #252b2d;
+
+  --sl-color-orange: var(--sipa-yellow);
+  --sl-color-orange-low: #3a2d00;
+  --sl-color-orange-high: #ffe07d;
+
+  --sl-color-text-accent: var(--sipa-green-bright);
+  --sl-badge-default-bg: rgba(97, 165, 23, 0.18);
+  --sl-badge-default-border: rgba(138, 212, 44, 0.45);
+  --sl-badge-default-text: #d7f5a6;
+  --sl-badge-caution-bg: rgba(255, 192, 5, 0.16);
+  --sl-badge-caution-border: rgba(255, 192, 5, 0.5);
+  --sl-badge-caution-text: #ffe082;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #ebf5de;
+  --sl-color-accent: #4a7e12;
+  --sl-color-accent-high: #284609;
+  --sl-color-white: #1c2224;
+  --sl-color-gray-1: #2e3436;
+  --sl-color-gray-2: #485255;
+  --sl-color-gray-3: #647074;
+  --sl-color-gray-4: #98a2a6;
+  --sl-color-gray-5: #d7ddd4;
+  --sl-color-gray-6: #f1f4ee;
+  --sl-color-gray-7: #f7f9f5;
+  --sl-color-black: #fbfcf9;
+  --sl-color-bg: #fbfcf9;
+  --sl-color-bg-nav: #ffffff;
+  --sl-color-bg-sidebar: #f5f7f2;
+  --sl-color-bg-inline-code: #edf1e8;
+  --sl-color-hairline: #dce2d7;
+  --sl-color-hairline-light: #e4e9e0;
+
+  --sl-color-orange: #a87700;
+  --sl-color-orange-low: #fff5d1;
+  --sl-color-orange-high: #5a4000;
+
+  --sl-color-text-accent: #467810;
+  --sl-badge-caution-bg: rgba(255, 192, 5, 0.22);
+  --sl-badge-caution-border: rgba(180, 128, 0, 0.45);
+  --sl-badge-caution-text: #5d4200;
+}
+
+/* Brand accents inside docs pages */
+.site-title {
+  gap: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--sl-color-white) !important;
+}
+
+.site-title img {
+  height: 1.75rem;
+  width: auto;
+}
+
+.sl-markdown-content h1,
+.sl-markdown-content h2 {
+  letter-spacing: -0.02em;
+}
+
+:root[data-theme='dark'] .sl-markdown-content h2 {
+  color: var(--sipa-yellow);
+}
+
+:root[data-theme='light'] .sl-markdown-content h2 {
+  color: var(--sipa-green-dark);
+}
+
+.sl-markdown-content a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+:root[data-theme='dark'] .sidebar-content a[aria-current='page'],
+:root[data-theme='dark'] .starlight-sidebar-topics-current {
+  background: rgba(97, 165, 23, 0.2);
+  color: #e6f9c7;
+  border-color: rgba(138, 212, 44, 0.4);
+}
+
+:root[data-theme='light'] .sidebar-content a[aria-current='page'] {
+  background: rgba(255, 192, 5, 0.28);
+  color: #1c2224;
+  font-weight: 600;
+}
+
+/* Active TOC link */
+starlight-toc a[aria-current='true'] {
+  color: var(--sipa-green-bright) !important;
+}
+
+:root[data-theme='light'] starlight-toc a[aria-current='true'] {
+  color: var(--sipa-green-dark) !important;
+}
+
+/* Splash landing page resets */
+.sipa-splash-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+}
+
+/* Remove default Starlight splash hero padding on index page */
+[data-has-hero] .content-panel:first-child,
+.sl-container:has(> .sipa-splash-root) {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+.sipa-splash-root {
+  margin-top: -1rem;
+  width: 100%;
+}
+
+/* Ensure custom landing sections break cleanly to full viewport width */
+main:has(.sipa-landing) .content-panel {
+  padding: 0 !important;
+  border: none !important;
+}
+
+main:has(.sipa-landing) .sl-container {
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+
+main:has(.sipa-landing) .sl-markdown-content {
+  margin: 0 !important;
+}
+
+/* Hide auto-generated title banner on splash landing page */
+body:has(.sipa-landing) .content-panel:first-of-type:has(h1#_top) {
+  display: none;
+}
+
+/* Shared landing utilities */
+.sipa-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  box-sizing: border-box;
+}
+
+.sipa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1.35rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.96rem;
+  text-decoration: none !important;
+  transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease, border-color 150ms ease;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.sipa-btn:hover {
+  transform: translateY(-1px);
+}
+
+.sipa-btn-primary {
+  background: var(--sipa-green);
+  color: #ffffff !important;
+  border: 1px solid rgba(138, 212, 44, 0.45);
+  box-shadow: 0 8px 24px rgba(97, 165, 23, 0.28);
+}
+
+.sipa-btn-primary:hover {
+  background: #6eb91b;
+  box-shadow: 0 10px 28px rgba(97, 165, 23, 0.38);
+}
+
+.sipa-btn-secondary {
+  background: rgba(255, 192, 5, 0.14);
+  color: var(--sipa-yellow) !important;
+  border: 1px solid rgba(255, 192, 5, 0.5);
+}
+
+.sipa-btn-secondary:hover {
+  background: rgba(255, 192, 5, 0.24);
+}
+
+:root[data-theme='light'] .sipa-btn-secondary {
+  background: rgba(255, 192, 5, 0.25);
+  color: #4f3800 !important;
+  border-color: rgba(180, 128, 0, 0.5);
+}
+
+.sipa-btn-ghost {
+  background: transparent;
+  color: #e4e9e6 !important;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.sipa-btn-ghost:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+:root[data-theme='light'] .sipa-btn-ghost {
+  color: var(--sipa-slate) !important;
+  border-color: rgba(46, 52, 54, 0.25);
+}
+
+/* Override Expressive Code accent slightly toward Sipa green */
+.expressive-code {
+  margin: 1.25rem 0;
+}

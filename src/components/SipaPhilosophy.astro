@@ -1,0 +1,163 @@
+---
+---
+
+<section class="sipa-philosophy not-content">
+  <div class="sipa-container">
+    <div class="sipa-philosophy-grid">
+      <article class="sipa-card">
+        <div class="sipa-card-media">
+          <img src="/img/pages/home/001_frameworks.png" alt="JavaScript framework hype" width="180" height="180" />
+        </div>
+        <h3>JavaScript framework hype</h3>
+        <p>
+          Have you wondered why more and more big JavaScript frameworks appeared over the last years,
+          offering interesting concepts that have little in common with original JavaScript?
+        </p>
+        <p>
+          Did you feel like development used to be much easier and more intuitive—where you could
+          simply run and debug your exact code in the browser, pick the libraries you want, and
+          combine them freely?
+        </p>
+        <p>
+          If that sounds familiar, you might really like Sipa.
+        </p>
+      </article>
+
+      <article class="sipa-card">
+        <div class="sipa-card-media">
+          <img src="/img/pages/home/002_web_standards.png" alt="Web standards first" width="180" height="180" />
+        </div>
+        <h3>Why Sipa?</h3>
+        <p>
+          The code you write <strong>is</strong> the code you run in the browser. Modern JavaScript
+          and HTML without forced modules, complex bundlers, or heavy transpiling.
+        </p>
+        <p>
+          With <strong>SipaElement</strong>, components are native Custom Elements using Light DOM,
+          fast <strong>Eta v4</strong> templates, and <strong>morphdom</strong> — plus instant
+          <strong>Hot Live Reload</strong> that keeps your runtime state intact on save.
+        </p>
+        <p>
+          A framework that gives you a frame without forcing you into it—so programming feels fun
+          again.
+        </p>
+      </article>
+
+      <article class="sipa-card">
+        <div class="sipa-card-media">
+          <img src="/img/pages/home/003_tools.png" alt="Sipa main features" width="180" height="180" />
+        </div>
+        <h3>Main features</h3>
+        <ul>
+          <li>Solid project structure for desktop &amp; mobile (OnsenUI)</li>
+          <li>Simple page &amp; layout loader / router</li>
+          <li><code>SipaElement</code>: Custom Elements, Light DOM, Eta v4 &amp; morphdom</li>
+          <li>Hot Live Reload (<code>SipaHmr</code>) with state preservation &amp; error overlay</li>
+          <li>Live dev server for JavaScript &amp; SCSS (<code>sipa-live-server</code>)</li>
+          <li>Three-tier state storage &amp; lifecycle hooks</li>
+          <li>Optional production build with Terser &amp; Sass minification</li>
+          <li>Browser &amp; CLI testing out of the box with <strong>Vitest</strong></li>
+          <li>Legacy <code>SipaComponent</code> kept for backwards compatibility</li>
+        </ul>
+        <a href="/docs/guides/overview/" class="sipa-btn sipa-btn-secondary sipa-card-cta">
+          Getting started &rarr;
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sipa-philosophy {
+    background: var(--sipa-slate);
+    color: #f4f6f4;
+    padding: 4.5rem 0;
+    border-top: 1px solid rgba(255, 192, 5, 0.25);
+  }
+
+  .sipa-philosophy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .sipa-card {
+    display: flex;
+    flex-direction: column;
+    background: rgba(20, 23, 25, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+    padding: 1.75rem 1.5rem;
+    transition: border-color 180ms ease, transform 180ms ease;
+  }
+
+  .sipa-card:hover {
+    border-color: rgba(255, 192, 5, 0.45);
+    transform: translateY(-2px);
+  }
+
+  .sipa-card-media {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+
+  .sipa-card-media img {
+    width: 156px;
+    height: 156px;
+    object-fit: contain;
+  }
+
+  .sipa-card h3 {
+    margin: 0 0 0.9rem 0;
+    color: var(--sipa-yellow) !important;
+    font-size: 1.25rem;
+    text-align: center;
+  }
+
+  .sipa-card p,
+  .sipa-card li {
+    color: #e6ebe8;
+    line-height: 1.62;
+    font-size: 0.94rem;
+  }
+
+  .sipa-card p {
+    margin: 0 0 0.85rem 0;
+  }
+
+  .sipa-card ul {
+    margin: 0 0 1.25rem 0;
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .sipa-card code {
+    background: rgba(255, 255, 255, 0.1);
+    color: #d7f5a6;
+    padding: 0.1rem 0.35rem;
+    border-radius: 0.3rem;
+    font-size: 0.85em;
+  }
+
+  .sipa-card-cta,
+  .sipa-philosophy .sipa-btn-secondary {
+    margin-top: auto;
+    align-self: center;
+    color: var(--sipa-yellow) !important;
+    background: rgba(255, 192, 5, 0.16);
+    border-color: rgba(255, 192, 5, 0.55);
+  }
+
+  .sipa-philosophy .sipa-btn-secondary:hover {
+    background: rgba(255, 192, 5, 0.28);
+  }
+
+  @media (max-width: 960px) {
+    .sipa-philosophy-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

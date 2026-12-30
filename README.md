@@ -1,50 +1,37 @@
-# Sipa documentation
-[![License: LGPLv3](https://img.shields.io/badge/License-LGPLv3-fabd09.svg?style=plastic)](LICENSE)
+# SIPA Documentation
 
-This is the official repository for the Sipa documentation at:
-https://sipa-js.github.io/
+Official documentation site for [SIPA](https://github.com/sipa-js/sipa), built with [Astro](https://astro.build/) and [Starlight](https://starlight.astro.build/).
 
-You can find the offical Sipa repository at:
-https://github.com/sipa-js/sipa
+## Local Development
 
-## Info
+Requires **Node.js 22.23.4+** (or 24+/26+) and **Yarn**.
 
-This website is built using [Docusaurus 2](https://docusaurus.io/), a modern static website generator.
-
-### Installation
-
-```
-$ yarn
+```bash
+yarn install
+yarn dev
 ```
 
-### Local Development
+## Sync API Docs from `sipa`
 
-```
-$ yarn start
-```
+The API reference pages under `src/content/docs/docs/api/` are generated from `../sipa/doc/jsdoc/*.md`:
 
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
-
-### Build
-
-```
-$ yarn build
+```bash
+yarn sync:api
 ```
 
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
+You can also pass a custom source directory:
 
-### Deployment
-
-Using SSH:
-
-```
-$ USE_SSH=true yarn deploy
+```bash
+SIPA_JSDOC_DIR=/path/to/sipa/doc/jsdoc yarn sync:api
 ```
 
-Not using SSH:
+## Build & Preview
 
-```
-$ GIT_USER=<Your GitHub username> yarn deploy
+```bash
+yarn build
+yarn preview
 ```
 
-If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+## Deployment
+
+Pushes to `master` are built and deployed to GitHub Pages automatically via `.github/workflows/deploy.yml`.
