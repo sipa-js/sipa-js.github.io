@@ -62,6 +62,15 @@ sipa g --type=component --name=dropdown
 sipa g --type=style --name=modes/dark-mode
 ```
 
+### Delete assets
+
+```bash
+sipa delete --type=page --name=settings/user --dry-run
+sipa d --type=element --name=user-card --yes
+```
+
+`sipa delete` removes only the asset's own files and matching `index.html` entries, prunes empty parent directories (preserving root folders, nested sub-pages, and unknown extra files), skips protected Tailwind/ignored styles, and warns about possible remaining references before deletion. Pass `--yes` in non-interactive environments (or `--dry-run` to preview).
+
 ### Indexer
 
 ```bash

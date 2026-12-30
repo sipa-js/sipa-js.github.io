@@ -26,6 +26,8 @@ The hooks are named after the Sipa CLI commands they belong to.
     "after_all": "echo Have a nice day!", # this hook is executed after any CLI command
     "before_build": "npm version patch", # this hook is executed before the build CLI command
     "after_build": "",      # this hook is executed after the build CLI command
+    "before_delete": "",    # this hook is executed before actual asset deletion (skipped on --help, --dry-run, or cancel)
+    "after_delete": "",     # this hook is executed after actual asset deletion
     "before_generate": "",  # this hook is executed before the generate CLI command
     "after_generate": "",   # this hook is executed after the generate CLI command
     "before_indexer": "",   # this hook is executed before the indexer CLI command
