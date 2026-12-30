@@ -84,6 +84,22 @@
         </div>
       </div>
     </div>
+
+    <div class="sipa-compare-banner">
+      <div class="sipa-compare-copy">
+        <span class="sipa-compare-tag">SIPA vs. React, Vue &amp; Angular</span>
+        <h3>See how Sipa compares side by side</h3>
+        <div class="sipa-compare-chips">
+          <span>&#9889; 0.0s Dev Compile</span>
+          <span>&#10060; Zero Build Pipeline</span>
+          <span>&#127919; 1:1 Debugging</span>
+          <span>&#9989; No Lock-In</span>
+        </div>
+      </div>
+      <a href="/docs/guides/framework-comparison/" class="sipa-btn sipa-btn-secondary sipa-compare-cta">
+        View Feature Matrix &rarr;
+      </a>
+    </div>
   </div>
 </section>
 
@@ -244,6 +260,71 @@
     padding-top: 0.35rem;
   }
 
+  .sipa-compare-banner {
+    margin-top: 2.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.5rem 1.75rem;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, #171b1e 0%, #1d2616 100%);
+    border: 1px solid rgba(138, 212, 44, 0.34);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+  }
+
+  .sipa-compare-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .sipa-compare-tag {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sipa-green-bright);
+  }
+
+  .sipa-compare-banner h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: #ffffff;
+  }
+
+  .sipa-compare-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.65rem;
+    margin-top: 0.15rem;
+  }
+
+  .sipa-compare-chips span {
+    font-size: 0.8rem;
+    color: #dce5df;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .sipa-compare-cta {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .sipa-compare-banner .sipa-btn-secondary {
+    color: var(--sipa-yellow) !important;
+    background: rgba(255, 192, 5, 0.16);
+    border-color: rgba(255, 192, 5, 0.55);
+  }
+
+  .sipa-compare-banner .sipa-btn-secondary:hover {
+    background: rgba(255, 192, 5, 0.28);
+  }
+
   @media (max-width: 920px) {
     .sipa-structure {
       padding: 3.25rem 0;
@@ -251,6 +332,11 @@
 
     .sipa-structure-grid {
       grid-template-columns: 1fr;
+    }
+
+    .sipa-compare-banner {
+      flex-direction: column;
+      align-items: flex-start;
     }
   }
 </style>
