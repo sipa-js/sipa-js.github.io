@@ -10,7 +10,7 @@ Lifecycle hooks let you run your own code at defined points while pages and layo
 The API documentation for [SipaHooks](/docs/api/sipahooks/) can be found [here](/docs/api/sipahooks/).
 
 :::caution[Not the same as CLI hooks]
-These runtime hooks are different from the [CLI hooks](./cli-hooks). CLI hooks are shell commands configured in `sipa.json` that run around Sipa CLI commands like `build` or `server`. The lifecycle hooks on this page are JavaScript functions that run inside your app while it is running.
+These runtime hooks are different from the [CLI hooks](/docs/guides/guides-extras/cli-hooks/). CLI hooks are shell commands configured in `sipa.json` that run around Sipa CLI commands like `build` or `server`. The lifecycle hooks on this page are JavaScript functions that run inside your app while it is running.
 :::
 
 ## Available hooks

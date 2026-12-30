@@ -33,10 +33,10 @@ SipaPage.setConfig({
 
 ## Options
 
-* `default_layout`: the layout applied to all pages unless overwritten. See [Create a new layout](../../guides-basics/create-a-new-layout) for how layouts work.
+* `default_layout`: the layout applied to all pages unless overwritten. See [Create a new layout](/docs/guides/guides-basics/create-a-new-layout/) for how layouts work.
 * `default_layouts`: a map of `{ page-name: layout-name }` to apply specific layouts to specific pages.
-* `keep_anchor`: whether the URL anchor is kept when navigating to another page. Default `false`. See [Navigation & URL handling](../navigation-and-url-handling).
-* `keep_params`: whether the query parameters are kept when navigating to another page. Default `true`. See [Navigation & URL handling](../navigation-and-url-handling).
+* `keep_anchor`: whether the URL anchor is kept when navigating to another page. Default `false`. See [Navigation & URL handling](/docs/guides/guides-extras/navigation-and-url-handling/).
+* `keep_params`: whether the query parameters are kept when navigating to another page. Default `true`. See [Navigation & URL handling](/docs/guides/guides-extras/navigation-and-url-handling/).
 * `cache_page_layout_requests`: whether page and layout requests may be cached by the browser. When `false`, a cache busting parameter is added to each request.
 * `preserve_script_link_tags`: whether `<link>` and `<script>` tags injected into the body are preserved when a layout is loaded.
 

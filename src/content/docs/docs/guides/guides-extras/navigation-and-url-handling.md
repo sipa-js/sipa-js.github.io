@@ -69,7 +69,7 @@ SipaPage.setConfig({
 });
 ```
 
-A value passed to a single `SipaPage.load` call always overrides the project-wide default for that call. See [App (config.js)](./project-configuration/app) for the full application configuration.
+A value passed to a single `SipaPage.load` call always overrides the project-wide default for that call. See [App (config.js)](/docs/guides/guides-extras/project-configuration/app/) for the full application configuration.
 
 ### Current page and history
 
