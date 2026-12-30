@@ -8,6 +8,7 @@ export default defineConfig({
   site: 'https://sipa-js.github.io',
   redirects: {
     '/docs/guides/guides-extras/sipacomponent/sipa-component/': '/docs/guides/elements/sipa-component/',
+    '/docs/guides/guides-extras/mobile-ionic/': '/docs/guides/mobile/overview/',
   },
   integrations: [
     starlight({
@@ -83,6 +84,20 @@ export default defineConfig({
                   ],
                 },
                 {
+                  label: 'Desktop',
+                  items: [
+                    { label: 'Desktop Apps (SipaPage)', slug: 'docs/guides/desktop/overview' },
+                  ],
+                },
+                {
+                  label: 'Mobile (Ionic)',
+                  items: [
+                    { label: 'Overview & Setup', slug: 'docs/guides/mobile/overview', badge: { text: 'New', variant: 'success' } },
+                    { label: 'Navigation & Android Back', slug: 'docs/guides/mobile/navigation-and-back-button' },
+                    { label: 'Tabs (page_tab & data-page)', slug: 'docs/guides/mobile/tabs', badge: { text: 'New', variant: 'success' } },
+                  ],
+                },
+                {
                   label: 'Advanced',
                   items: [
                     {
@@ -135,11 +150,19 @@ export default defineConfig({
                   ],
                 },
                 {
+                  label: 'Mobile (Ionic)',
+                  items: [
+                    { label: 'SipaIonic', slug: 'docs/api/sipaionic', badge: { text: 'New', variant: 'success' } },
+                    { label: 'SipaIonicHooks', slug: 'docs/api/sipaionichooks', badge: { text: 'New', variant: 'success' } },
+                    { label: 'SipaIonicPage', slug: 'docs/api/sipaionicpage', badge: { text: 'New', variant: 'success' } },
+                  ],
+                },
+                {
                   label: 'Mobile (OnsenUI)',
                   items: [
-                    { label: 'SipaOnsen', slug: 'docs/api/sipaonsen' },
-                    { label: 'SipaOnsenHooks', slug: 'docs/api/sipaonsenhooks' },
-                    { label: 'SipaOnsenPage', slug: 'docs/api/sipaonsenpage' },
+                    { label: 'SipaOnsen', slug: 'docs/api/sipaonsen', badge: { text: 'Legacy', variant: 'caution' } },
+                    { label: 'SipaOnsenHooks', slug: 'docs/api/sipaonsenhooks', badge: { text: 'Legacy', variant: 'caution' } },
+                    { label: 'SipaOnsenPage', slug: 'docs/api/sipaonsenpage', badge: { text: 'Legacy', variant: 'caution' } },
                   ],
                 },
               ],

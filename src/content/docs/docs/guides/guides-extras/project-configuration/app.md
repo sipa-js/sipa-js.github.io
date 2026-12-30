@@ -41,5 +41,5 @@ SipaPage.setConfig({
 * `preserve_script_link_tags`: whether `<link>` and `<script>` tags injected into the body are preserved when a layout is loaded.
 
 :::note[Mobile]
-For mobile projects based on OnsenUI, the application is configured with `SipaOnsenPage.setConfig` instead. It works analogously.
+For mobile PWA projects based on Ionic Framework, configure the app with `SipaIonicPage.setConfig` instead (which adds `history_trees`, `sync_history`, `push_tab_history`, and `handle_overlay_back_button`). See [Mobile (Ionic) Overview & Setup](/docs/guides/mobile/overview/).
 :::

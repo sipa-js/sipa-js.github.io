@@ -23,13 +23,13 @@ Trigger Page Load -> Applied Layout is loaded (if not already present) -> Page i
 ```
 
 ## Load another Page
-Other pages can be loaded with `SipaPage` class. When using `onsenui` and mobile development, use the `SipaOnsenPage` class the same way!
+Other pages can be loaded with the `SipaPage` class. For mobile Ionic projects, use the [SipaIonicPage](/docs/api/sipaionicpage/) class in the same way.
 
 ```js
 // desktop
 SipaPage.load('imprint', options);
-// onsenui
-SipaOnsenPage.load('imprint', options);
+// mobile (Ionic)
+SipaIonicPage.load('imprint', options);
 ```
 
 ## Create a new page

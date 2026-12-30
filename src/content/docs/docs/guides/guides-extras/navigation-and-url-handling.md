@@ -10,7 +10,7 @@ Sipa is a single page application framework, so navigating between pages does no
 The API documentation for [SipaPage](/docs/api/sipapage/) and [SipaUrl](/docs/api/sipaurl/) can be found in the API section.
 
 :::note[Mobile]
-For mobile projects based on OnsenUI, use `SipaOnsenPage` instead of `SipaPage`. It works analogously.
+For mobile PWA projects based on Ionic Framework, use [SipaIonicPage](/docs/api/sipaionicpage/) instead of `SipaPage`. It adds `<ion-nav>` stack management, Android PWA back-button history sync, overlay dismissal priority, and `<ion-tabs>` support. See [Navigation, History & Android Back](/docs/guides/mobile/navigation-and-back-button/) and [Tabs (`page_tab` & `data-page`)](/docs/guides/mobile/tabs/).
 :::
 
 ## Navigating between pages

@@ -92,5 +92,5 @@ SipaHooks.beforeInitPage('on', () => {
 Because the hook runs before each page's `onInit()`, the page can already rely on the setup being done when its own initialization logic runs.
 
 :::note[Mobile]
-For mobile projects based on OnsenUI, there is a separate `SipaOnsenHooks` class that provides hooks for the OnsenUI page lifecycle. It is used the same way as `SipaHooks`.
+For mobile projects based on Ionic Framework, use [SipaIonicHooks](/docs/api/sipaionichooks/) to also hook into `beforeHidePage` in the Ionic page lifecycle. It is used the same way as `SipaHooks`.
 :::
