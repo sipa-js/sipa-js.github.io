@@ -14,6 +14,10 @@ A page consists of
 * a JS page file
 * a SCSS style sheet file (and its compiled CSS file)
 
+:::tip[Pages vs. Elements]
+A page is inherently **unique** and acts as the **landscape and coordinator** above your UI — not as a monolithic component itself. Write unique screen markup and orchestration directly in the page, and place independent, reusable [SipaElement](/docs/guides/elements/sipa-element/) widgets on top wherever reuse or local state makes sense.
+:::
+
 ## Page life cycle
 
 Before a page is loaded, a layout will be loaded first, and then the page will be put into the layout and rendered.

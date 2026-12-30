@@ -22,6 +22,10 @@ See the complete class reference in [SipaElement API](/docs/api/sipaelement/).
 `SipaElement` and legacy `SipaComponent` coexist peacefully in the same application—even nested inside each other. `instance(this)` walks up the DOM and resolves whichever component class encloses the element.
 :::
 
+### When to build a `SipaElement` (and when to stick to a Page)
+
+Do not turn an entire page into a single giant component. In Sipa, a **Page** (`SipaBasicView`) is already unique — treat it as the landscape and coordinator that loads data, wires navigation, and optionally places widgets on top. Reach for a **`SipaElement`** when a piece of UI is **independent and reusable** across views (or benefits from encapsulated local state and `morphdom` patching). If a section exists only once on one screen, plain page HTML, scoped SCSS, and static page JS are simpler and easier to maintain.
+
 ## Quick start
 
 Generate a new element via the Sipa CLI:
