@@ -75,15 +75,7 @@
 
 /* Brand accents inside docs pages */
 .site-title {
-  gap: 0.55rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
   color: var(--sl-color-white) !important;
-}
-
-.site-title img {
-  height: 1.75rem;
-  width: auto;
 }
 
 .sl-markdown-content h1,

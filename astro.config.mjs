@@ -29,6 +29,7 @@ export default defineConfig({
       components: {
         Header: './src/components/overrides/Header.astro',
         MobileMenuFooter: './src/components/overrides/MobileMenuFooter.astro',
+        SiteTitle: './src/components/overrides/SiteTitle.astro',
       },
       plugins: [
         starlightBlog({
