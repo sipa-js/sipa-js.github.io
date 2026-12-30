@@ -34,7 +34,7 @@ SipaPage.load('settings/user', {
 |--------|------|---------|-------------|
 | `layout_id` | string | default layout | load the page into a specific layout |
 | `params` | object | none | query parameters to set on the new page |
-| `keep_params` | boolean | `true` | keep the current query parameters when loading |
+| `keep_params` | boolean | `true` *(templates: `false`)* | keep the current query parameters when loading |
 | `remove_params` | array | none | query parameters to remove on the new page |
 | `anchor` | string | none | anchor to set on the new page (without `#`) |
 | `keep_anchor` | boolean | `false` | keep the current anchor when loading |
@@ -64,8 +64,13 @@ SipaPage.load('products', {
 ```javascript title="app/config/config.js"
 SipaPage.setConfig({
     default_layout: 'default',
-    keep_params: true,   // project-wide default
+    keep_params: false,  // project-wide default in new templates (parameters stay scoped per page)
     keep_anchor: false,  // project-wide default
+    share_params: {
+        locale: 'global',
+        backend: '*',
+        date_from: ['dashboard', 'reports', 'reports/*'],
+    },
 });
 ```
 
@@ -192,4 +197,20 @@ class ImprintPage extends SipaBasicView {
 }
 ```
 
-By default `keep_params` is `true`, so parameters set earlier stay in the URL when you navigate to another page. Pass `keep_params: false` if a page should start with a clean set of parameters.
+New project templates configure `keep_params: false` in `app/config/config.js` so query parameters belong only to the current page: initial deep-link parameters and each page's parameters on browser Back/Forward are preserved, while navigating to another page starts without dragging previous parameters along. If `keep_params` is omitted from `setConfig`, `SipaPage`/`SipaIonicPage` falls back to `true` for backwards compatibility. Pass `keep_params: true` or `false` on individual `load` calls to override the configured default.
+
+### Selective sharing with `share_params`
+
+When you want `keep_params: false` (clean URLs per page) while still sharing specific parameters like `locale`, `backend`, or a date filter across a group of pages, configure `share_params` in `app/config/config.js` (supported in both `SipaPage.setConfig` and `SipaIonicPage.setConfig`):
+
+```javascript title="app/config/config.js"
+share_params: {
+    locale: 'global',                               // active on every page ('*' is also supported)
+    date_from: ['dashboard', 'reports', 'reports/*'], // shared only across matching pages (wildcards supported)
+},
+```
+
+* **Independent of `keep_params`:** works identically whether `keep_params` is `false` or `true`.
+* **Per-tab persistence (`sessionStorage`):** shared group parameters survive detours through non-participating pages (and reloads on them). On a participating page, the start URL is authoritative — removing a shared parameter from the URL clears it instead of resurrecting it.
+* **Live updates & Back/Forward:** changing or removing a shared parameter via `SipaUrl.setParam(...)` / `SipaUrl.removeParam(...)` or `load(..., { params, remove_params })` updates the store and applies when returning via browser Back/Forward or `SipaIonicPage.popPage()`.
+* **Protected routing keys:** `page` and `page_tab` are ignored so routing is never overwritten.

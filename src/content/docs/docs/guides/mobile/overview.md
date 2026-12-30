@@ -58,7 +58,11 @@ SipaIonicPage.setConfig({
         ['home', 'settings'],
     ],
     keep_anchor: false,
-    keep_params: true,
+    keep_params: false,
+    share_params: {
+        // locale: 'global',
+        // date_from: ['dashboard', 'reports', 'reports/*'],
+    },
     cache_page_layout_requests: false,
     preserve_script_link_tags: true,
     sync_history: true,
