@@ -1,0 +1,44 @@
+---
+import Default from '@astrojs/starlight/components/ContentPanel.astro';
+
+const pathname = Astro.url.pathname;
+const isBlogListing =
+  pathname === '/blog' ||
+  pathname === '/blog/' ||
+  /^\/blog\/\d+\/?$/.test(pathname) ||
+  pathname.startsWith('/blog/tags/') ||
+  pathname.startsWith('/blog/authors/');
+
+let transformedHtml: string | null = null;
+
+if (isBlogListing) {
+  const rendered = await Astro.slots.render('default');
+  if (rendered.includes('sl-blog-preview')) {
+    transformedHtml = rendered.replace(
+      /<article\b[^>]*\bclass="[^"]*\bsl-blog-preview\b[^"]*"[^>]*>[\s\S]*?<\/article>/g,
+      (articleHtml) => {
+        if (articleHtml.includes('sipa-blog-read-more')) {
+          return articleHtml;
+        }
+        const linkMatch = articleHtml.match(
+          /<a\b[^>]*\bclass="[^"]*\bsl-blog-preview-link\b[^"]*"[^>]*>/
+        );
+        const hrefMatch = linkMatch ? linkMatch[0].match(/\bhref="([^"]+)"/) : null;
+        if (!hrefMatch) {
+          return articleHtml;
+        }
+        const href = hrefMatch[1];
+        const readMoreHtml = `<div class="sipa-blog-read-more-wrap not-content"><a class="sipa-blog-read-more" href="${href}">Continue reading <span class="sipa-blog-read-more-arrow" aria-hidden="true">&rarr;</span></a></div>`;
+        return articleHtml.replace(
+          /(<footer\b[^>]*\bclass="[^"]*\bsl-blog-preview-footer\b[^"]*"[^>]*>)/,
+          `${readMoreHtml}$1`
+        );
+      }
+    );
+  }
+}
+---
+
+<Default>
+  {transformedHtml !== null ? <Fragment set:html={transformedHtml} /> : <slot />}
+</Default>

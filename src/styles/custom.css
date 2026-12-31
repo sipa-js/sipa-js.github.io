@@ -238,3 +238,50 @@ main:has(.sipa-comparison--standalone) .sl-container {
 .expressive-code {
   margin: 1.25rem 0;
 }
+
+/* Blog listing preview dividers & "Continue reading" link */
+.sl-blog-preview {
+  padding-bottom: 2.25rem;
+  border-bottom: 1px solid var(--sl-color-hairline);
+}
+
+.sl-blog-preview:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.sipa-blog-read-more-wrap {
+  margin-top: -0.5rem !important;
+}
+
+.sipa-blog-read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--sipa-green-bright);
+  text-decoration: none;
+  transition: color 140ms ease;
+}
+
+.sipa-blog-read-more:hover {
+  color: var(--sipa-yellow);
+}
+
+.sipa-blog-read-more-arrow {
+  display: inline-block;
+  transition: transform 150ms ease;
+}
+
+.sipa-blog-read-more:hover .sipa-blog-read-more-arrow {
+  transform: translateX(4px);
+}
+
+:root[data-theme='light'] .sipa-blog-read-more {
+  color: var(--sipa-green-dark);
+}
+
+:root[data-theme='light'] .sipa-blog-read-more:hover {
+  color: #9e6b00;
+}

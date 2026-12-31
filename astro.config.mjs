@@ -27,6 +27,7 @@ export default defineConfig({
       ],
       customCss: ['./src/styles/custom.css'],
       components: {
+        ContentPanel: './src/components/overrides/ContentPanel.astro',
         Header: './src/components/overrides/Header.astro',
         MobileMenuFooter: './src/components/overrides/MobileMenuFooter.astro',
         SiteTitle: './src/components/overrides/SiteTitle.astro',
@@ -35,6 +36,9 @@ export default defineConfig({
         starlightBlog({
           title: 'Blog',
           navigation: 'none',
+          metrics: {
+            readingTime: true,
+          },
           authors: {
             sipa: {
               name: 'Sipa',
