@@ -85,8 +85,8 @@ template() {
         <user-card
             class="highlight"
             data-alias="card"
-            user="${prop(this.state.user)}"
-            on-select="${prop((u) => this.handleSelect(u))}">
+            user="<%= prop(it.user) %>"
+            on-select="<%= prop(it.onSelect) %>">
         </user-card>
     `;
 }

@@ -112,8 +112,8 @@ Inside an Eta template, use `prop(value)` to pass non-string JavaScript values c
 template() {
     return `
         <user-card
-            user="${prop(this.state.currentUser)}"
-            on-select="${prop((u) => this.selectUser(u))}">
+            user="<%= prop(it.currentUser) %>"
+            on-select="<%= prop(it.onSelect) %>">
         </user-card>
     `;
 }
